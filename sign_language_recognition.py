@@ -10,7 +10,7 @@ from tqdm import tqdm
 # .....***..... Import Image Folder .....***.....
 path = 'ImagePro'
 files = os.listdir(path)
-
+print('ffffffffffff')
 # .....***..... List of Files in Path .....***.....
 # Sort Path From A-Y
 

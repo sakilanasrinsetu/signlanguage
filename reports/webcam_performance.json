@@ -1,0 +1,9 @@
+{
+  "frames": 2673,
+  "elapsed_seconds": 96.40425112800222,
+  "end_to_end_fps": 27.726993039455113,
+  "classifier_calls": 1381,
+  "average_classifier_ms": 6.93494359667958,
+  "model_sha256": "efb7aa8b553f0fb20c41204c5b8f6b8b3e6b3682839bd82ca0645016dfc8a5cc",
+  "includes_capture_hand_detection_rendering": true
+}

@@ -50,16 +50,18 @@ class Recognizer:
         # Trace once to avoid Python/Keras layer overhead in every video frame.
         self._predict = tf.function(
             lambda batch: self.model(batch, training=False),
-            input_signature=[tf.TensorSpec((None, self.size, self.size, 3), tf.float32)],
+            input_signature=[
+                tf.TensorSpec((None, self.size, self.size, 3), tf.float32)
+            ],
         )
         self.probabilities_from_array(
             np.zeros((self.size, self.size, 3), np.float32)
         )
 
     def probabilities_from_array(self, array):
-        return self._predict(
-            np.asarray(array, np.float32)[None, ...]
-        ).numpy()[0]
+        return self._predict(np.asarray(array, np.float32)[None, ...]).numpy()[
+            0
+        ]
 
     def probabilities(self, image):
         return self.probabilities_from_array(image_array(image, self.size))

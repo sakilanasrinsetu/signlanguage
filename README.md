@@ -41,7 +41,7 @@ python download_assets.py
 
 On Windows, create the environment with `py -3.12 -m venv .venv` and activate `.venv\Scripts\activate`. Install a desktop OpenCV build (provided by `opencv-contrib-python`); do not install a second conflicting `opencv-python` or headless wheel in this environment. Linux webcam/display use may need distribution packages for `libGL`, GLib and a working desktop session.
 
-The first training run downloads official ImageNet MobileNetV2 weights; `download_assets.py` downloads the official MediaPipe hand-landmarker model. Later runs can work offline with those assets cached. Bundled Noto Sans Bengali is licensed under the SIL OFL in `fonts/OFL.txt`. Pillow needs RAQM/HarfBuzz for Bengali shaping; the renderer checks this and fails clearly rather than rendering broken conjuncts. Official Pillow wheels generally include it. Use `--font /path/to/Bengali.ttf` to change the font.
+The first training run downloads official ImageNet MobileNetV2 weights; `download_assets.py` downloads the official MediaPipe hand-landmarker model. Later runs can work offline with those assets cached. Bundled Noto Sans Bengali and the Latin Noto Sans fallback are licensed under the SIL OFL in `fonts/OFL.txt`. Pillow needs RAQM/HarfBuzz for Bengali shaping; the renderer checks this and fails clearly rather than rendering broken conjuncts. Official Pillow wheels generally include it. Use `--font /path/to/Bengali.ttf` to change the font.
 
 TensorFlow uses available supported GPUs automatically. `--cpu` disables GPU execution. For an NVIDIA Linux setup, consult the TensorFlow installation guide and use the matching CUDA dependencies (`tensorflow[and-cuda]==2.18.1`); GPU drivers are not installed by this project. Four CPU threads are used by default to limit overhead. Fixed seeds and deterministic TensorFlow operations improve repeatability; different package versions/hardware can still change results.
 
@@ -109,7 +109,7 @@ MobileNetV2 at 160×160 with width multiplier 0.35 is the initial lightweight ap
 
 A landmark classifier can be faster and less background-dependent, but it relies on successful detection of small or occluded hands and must represent two-hand geometry. Book includes two closely placed hands. Therefore MediaPipe currently gates webcam predictions and draws both hands, while the classifier receives the **whole frame** consistently in training, image inference and webcam inference. It does not train on full frames and infer on untrained crops. Hand-detection failures can still suppress a valid gesture. A future landmark or hybrid classifier should be compared under the same independent splits, including detection-failure rates; it has not been benchmarked here.
 
-The saved Keras graph includes RGB `[0,255]` to `[-1,1]` normalization and training-only rotation, translation, zoom and contrast augmentation. Both entry points use EXIF-oriented RGB, Pillow bilinear resize and float32 inputs. No horizontal flipping is used because handedness may change a sign. Augmentation is applied only during training, after splitting. Validation and test images are never augmented.
+Inference traces the saved model once with `tf.function` to avoid per-layer Python overhead on webcam frames. The saved Keras graph includes RGB `[0,255]` to `[-1,1]` normalization and training-only rotation, translation, zoom and contrast augmentation. Both entry points use EXIF-oriented RGB, Pillow bilinear resize and float32 inputs. No horizontal flipping is used because handedness may change a sign. Augmentation is applied only during training, after splitting. Validation and test images are never augmented.
 
 Training compares learning rates using validation loss only, applies class weights from the training subset, dropout, early stopping, learning-rate reduction and best-model checkpointing. It then optionally unfreezes the last backbone layers at a lower learning rate while keeping pretrained batch normalization frozen. A fine-tuned checkpoint replaces the frozen checkpoint only if validation loss improves. The final test set is not loaded during training or used for threshold selection. This small search is deliberately bounded to limit validation-set overfitting.
 
@@ -138,6 +138,21 @@ python -m compileall -q config.py utils train_model.py evaluate_model.py image_d
 ```
 
 Tests cover actual dataset counts, reproducible group isolation, duplicate label conflicts, corrupt files, transitive duplicate/session links, modified-data rejection, unknown thresholds, smoothing reset and Bengali text rendering. Hardware webcam testing requires an accessible camera and desktop display.
+
+## Measured local run
+
+Training completed with TensorFlow 2.18.1 and Keras 3.8.0 on CPU. The validation-selected model used learning rate 0.001 and fine tuning. Evaluation of the saved checkpoint produced:
+
+| Metric | Train (472) | Validation (101) | Test (100) |
+| --- | ---: | ---: | ---: |
+| Accuracy | 100% | 100% | 100% |
+| Macro precision / recall / F1 | 1.00 / 1.00 / 1.00 | 1.00 / 1.00 / 1.00 | 1.00 / 1.00 / 1.00 |
+
+Each test class has 25 images; no test misclassifications were observed. All test predictions passed the default 0.75 threshold. These unusually high scores are specific to a small, correlated dataset and should not be interpreted as unseen-signer or deployment accuracy.
+
+Compiled, warmed-up single-image CPU inference averaged **5.45 ms** (95th percentile **6.89 ms**) during this run, excluding decoding, resizing, hand detection, rendering and capture. Timings vary by machine and load. This is model throughput, not measured webcam FPS. No `/dev/video*` camera was available, so live webcam capture and end-to-end FPS remain unverified/null. Native MediaPipe inference was checked outside the execution sandbox: it detected one hand in the two-hand Book sample and no hands in a blank image. This also demonstrates that partial hand-detection failures are possible.
+
+A bilingual image result was saved to `outputs/book_prediction.png` and visually inspected. Seven regression tests, Python compilation and Ruff checks passed. The trained model and detector assets are present locally in `models/`; binary model files and generated image outputs are ignored by Git. To train another run, select new model/report directories as shown above.
 
 ## Improving and expanding the system
 

@@ -1,0 +1,7 @@
+class,precision,recall,f1-score,support
+Book,1.0,1.0,1.0,25.0
+Father,1.0,1.0,1.0,25.0
+Pen,1.0,1.0,1.0,25.0
+Uncle,1.0,1.0,1.0,25.0
+macro avg,1.0,1.0,1.0,100.0
+weighted avg,1.0,1.0,1.0,100.0

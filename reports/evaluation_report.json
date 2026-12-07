@@ -1,0 +1,198 @@
+{
+  "model_sha256": "efb7aa8b553f0fb20c41204c5b8f6b8b3e6b3682839bd82ca0645016dfc8a5cc",
+  "metrics": {
+    "train": {
+      "samples": 472,
+      "accuracy": 1.0,
+      "loss": 0.0009019819728085444,
+      "precision_macro": 1.0,
+      "recall_macro": 1.0,
+      "f1_macro": 1.0,
+      "classification_report": {
+        "Book": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 118.0
+        },
+        "Father": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 119.0
+        },
+        "Pen": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 118.0
+        },
+        "Uncle": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 117.0
+        },
+        "accuracy": 1.0,
+        "macro avg": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 472.0
+        },
+        "weighted avg": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 472.0
+        }
+      },
+      "threshold_coverage": 1.0,
+      "accepted_accuracy": 1.0,
+      "correct_and_accepted_fraction": 1.0
+    },
+    "validation": {
+      "samples": 101,
+      "accuracy": 1.0,
+      "loss": 0.0011679133932080503,
+      "precision_macro": 1.0,
+      "recall_macro": 1.0,
+      "f1_macro": 1.0,
+      "classification_report": {
+        "Book": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 26.0
+        },
+        "Father": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 25.0
+        },
+        "Pen": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 25.0
+        },
+        "Uncle": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 25.0
+        },
+        "accuracy": 1.0,
+        "macro avg": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 101.0
+        },
+        "weighted avg": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 101.0
+        }
+      },
+      "threshold_coverage": 1.0,
+      "accepted_accuracy": 1.0,
+      "correct_and_accepted_fraction": 1.0
+    },
+    "test": {
+      "samples": 100,
+      "accuracy": 1.0,
+      "loss": 0.0010569594379257225,
+      "precision_macro": 1.0,
+      "recall_macro": 1.0,
+      "f1_macro": 1.0,
+      "classification_report": {
+        "Book": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 25.0
+        },
+        "Father": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 25.0
+        },
+        "Pen": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 25.0
+        },
+        "Uncle": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 25.0
+        },
+        "accuracy": 1.0,
+        "macro avg": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 100.0
+        },
+        "weighted avg": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 100.0
+        }
+      },
+      "threshold_coverage": 1.0,
+      "accepted_accuracy": 1.0,
+      "correct_and_accepted_fraction": 1.0
+    }
+  },
+  "threshold": 0.75,
+  "confusion_matrix": [
+    [
+      25,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      25,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      25,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      25
+    ]
+  ],
+  "incorrect_test_predictions": 0,
+  "latency": {
+    "mean_ms": 5.445685870217858,
+    "p95_ms": 6.890516951716563,
+    "classifier_only_fps": 183.63159826550816,
+    "includes": "single-image model call, warmed up; excludes decoding/resizing"
+  },
+  "webcam_fps": null,
+  "limitations": [
+    "Signer/session identity unavailable unless supplied in annotations.",
+    "Near-duplicate grouping cannot remove all shared-background or temporal leakage.",
+    "Test accuracy on this dataset is not evidence of unseen-signer generalization.",
+    "Softmax confidence does not reliably reject out-of-distribution gestures.",
+    "Webcam end-to-end FPS must be measured by realtime_detection.py.",
+    "Static images cannot establish movement-dependent sign identity."
+  ]
+}

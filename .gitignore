@@ -109,7 +109,7 @@ venv/
 ENV/
 ImagePro/
 trained_model/
-env.bak/ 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
+env.bak/
 venv.bak/
 
 # Spyder project settings
@@ -129,3 +129,10 @@ dmypy.json
 
 # Pyre type checker
 .pyre/
+
+# Local tooling and generated artifacts
+.venv-bootstrap/
+models/*.keras
+models/*.task
+outputs/*
+!outputs/.gitkeep

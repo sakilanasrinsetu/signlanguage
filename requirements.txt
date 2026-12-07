@@ -1,0 +1,9 @@
+# Python 3.11 or 3.12 recommended. TensorFlow CPU; GPU: see README.
+tensorflow==2.18.1
+keras==3.8.0
+numpy==1.26.4
+opencv-contrib-python==4.11.0.86
+mediapipe==0.10.21
+scikit-learn==1.6.1
+matplotlib==3.10.1
+Pillow==11.1.0

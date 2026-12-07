@@ -1,0 +1,29 @@
+{
+  "architecture": "MobileNetV2",
+  "image_size": 160,
+  "alpha": 0.35,
+  "threshold": 0.75,
+  "seed": 42,
+  "input": "EXIF-oriented RGB, PIL bilinear square resize, float32 [0,255]",
+  "normalization": "Embedded Rescaling to [-1,1]",
+  "trials": [
+    {
+      "learning_rate": 0.001,
+      "validation_loss": 0.0011678964365273714,
+      "validation_accuracy": 1.0,
+      "checkpoint": "trial_0_fine.keras"
+    },
+    {
+      "learning_rate": 0.0003,
+      "validation_loss": 0.005126986652612686,
+      "validation_accuracy": 1.0,
+      "checkpoint": "trial_1_fine.keras"
+    }
+  ],
+  "selected_checkpoint": "trial_0_fine.keras",
+  "test_used_for_selection": false,
+  "model_sha256": "efb7aa8b553f0fb20c41204c5b8f6b8b3e6b3682839bd82ca0645016dfc8a5cc",
+  "tensorflow_version": "2.18.1",
+  "report_dir": "/home/sakilans/Documents/Project/Personal/signlanguage/reports",
+  "keras_version": "3.8.0"
+}
